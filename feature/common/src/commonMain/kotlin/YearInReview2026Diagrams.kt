@@ -1,3 +1,4 @@
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,7 +9,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -649,8 +652,8 @@ fun ShiftTo2027Diagram() {
         ),
         ShiftRowData(
             axis = "個人開発",
-            from2026 = "0→1 で作り切る（Detour / Tripolio / 開発ファクトリー）",
-            to2027 = "1→10 フェーズへ / toC に加えて団体・企業への営業活動"
+            from2026 = "0->1 で作り切る（Detour / Tripolio / 開発ファクトリー）",
+            to2027 = "1->10 フェーズへ / toC に加えて団体・企業への営業活動"
         ),
         ShiftRowData(
             axis = "技術との距離感",
@@ -671,7 +674,7 @@ fun ShiftTo2027Diagram() {
     ) {
         Column {
             Text(
-                text = "2026年 → 2027年の立ち位置シフト",
+                text = "2026年から2027年への立ち位置シフト",
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 color = accentTextColor()
@@ -714,12 +717,7 @@ fun ShiftTo2027Diagram() {
                                 text = row.from2026,
                                 highlighted = false
                             )
-                            Text(
-                                text = "→",
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = selectedTextColor()
-                            )
+                            ShiftArrow(horizontal = true)
                             ShiftBadgeBox(
                                 modifier = Modifier.weight(1f),
                                 year = "2027",
@@ -730,6 +728,7 @@ fun ShiftTo2027Diagram() {
                     } else {
                         Column(
                             modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.spacedBy(6.dp)
                         ) {
                             ShiftBadgeBox(
@@ -738,14 +737,7 @@ fun ShiftTo2027Diagram() {
                                 text = row.from2026,
                                 highlighted = false
                             )
-                            Text(
-                                text = "↓",
-                                fontSize = 14.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = selectedTextColor(),
-                                textAlign = TextAlign.Center,
-                                modifier = Modifier.fillMaxWidth()
-                            )
+                            ShiftArrow(horizontal = false)
                             ShiftBadgeBox(
                                 modifier = Modifier.fillMaxWidth(),
                                 year = "2027",
@@ -795,5 +787,31 @@ private fun ShiftBadgeBox(
             color = if (highlighted) accentTextColor() else secondaryTextColor(),
             lineHeight = 17.sp
         )
+    }
+}
+
+@Composable
+private fun ShiftArrow(horizontal: Boolean) {
+    val arrowColor = selectedTextColor()
+    Canvas(
+        modifier = if (horizontal) Modifier.size(width = 20.dp, height = 14.dp)
+        else Modifier.size(width = 14.dp, height = 18.dp)
+    ) {
+        val stroke = 2.dp.toPx()
+        if (horizontal) {
+            val midY = size.height / 2f
+            val endX = size.width - 2.dp.toPx()
+            val head = 4.5.dp.toPx()
+            drawLine(arrowColor, Offset(1.dp.toPx(), midY), Offset(endX, midY), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(arrowColor, Offset(endX - head, midY - head), Offset(endX, midY), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(arrowColor, Offset(endX - head, midY + head), Offset(endX, midY), strokeWidth = stroke, cap = StrokeCap.Round)
+        } else {
+            val midX = size.width / 2f
+            val endY = size.height - 2.dp.toPx()
+            val head = 4.5.dp.toPx()
+            drawLine(arrowColor, Offset(midX, 1.dp.toPx()), Offset(midX, endY), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(arrowColor, Offset(midX - head, endY - head), Offset(midX, endY), strokeWidth = stroke, cap = StrokeCap.Round)
+            drawLine(arrowColor, Offset(midX + head, endY - head), Offset(midX, endY), strokeWidth = stroke, cap = StrokeCap.Round)
+        }
     }
 }
