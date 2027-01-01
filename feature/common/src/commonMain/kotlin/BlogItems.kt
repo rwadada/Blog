@@ -95,6 +95,18 @@ val blogItems = listOf(
             { RuleEngineDemo() }
         )
     ),
+    BlogItem(
+        path = "article/tech/YearInReview2026To2027.md",
+        title = "2026年の振り返りと、2027年に向けて",
+        date = "2027-01-01",
+        type = BlogItem.Type.TECH,
+        summary = "AI活用の本格化とリーダーとしての葛藤を経験した本業、PR数が前年比約107倍へ跳ね上がった下期の個人開発（Detour・Tripolio・ソフトウェアファクトリー構築）を振り返ります。やり切って見えたAIの限界と「情緒的価値」、0->1の壁、そして2027年に向けて「指揮」と「1->10・営業」へ越境していく現在地をまとめました。",
+        composableItems = listOf(
+            { YearInReview2026StatsDemo() },
+            { HumanAiBoundary2026Diagram() },
+            { ShiftTo2027Diagram() }
+        )
+    ),
 )
 
 val BlogItem.slug: String
