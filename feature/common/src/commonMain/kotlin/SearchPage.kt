@@ -1,9 +1,9 @@
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.input.TextFieldLineLimits
+import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -22,15 +22,16 @@ import blog.feature.common.generated.resources.search
 fun SearchPage(
     navigate: (Route) -> Unit
 ) {
-    var searchQuery by remember { mutableStateOf("") }
-    
+    val searchQueryState = rememberTextFieldState()
+    val searchQuery = searchQueryState.text.toString()
+
     // Filter the items based on the search query. Ignore case.
     val filteredItems = remember(searchQuery) {
         if (searchQuery.isBlank()) {
             emptyList()
         } else {
             blogItems.filter { item ->
-                item.title.contains(searchQuery, ignoreCase = true) || 
+                item.title.contains(searchQuery, ignoreCase = true) ||
                 item.summary.contains(searchQuery, ignoreCase = true)
             }.reversed() // Show newest first
         }
@@ -45,16 +46,15 @@ fun SearchPage(
     ) {
         // Search Input
         OutlinedTextField(
-            value = searchQuery,
-            onValueChange = { searchQuery = it },
+            state = searchQueryState,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(bottom = 32.dp),
-            placeholder = { 
+            placeholder = {
                 Text(
                     text = "Search by title or summary...",
                     color = secondaryTextColor().copy(alpha = 0.5f)
-                ) 
+                )
             },
             leadingIcon = {
                 Icon(
@@ -71,7 +71,7 @@ fun SearchPage(
                 unfocusedBorderColor = borderColor()
             ),
             shape = RoundedCornerShape(24.dp),
-            singleLine = true
+            lineLimits = TextFieldLineLimits.SingleLine
         )
 
         // Results or Empty State
