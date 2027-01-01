@@ -13,9 +13,9 @@
 
 | 分類 | 技術 |
 |---|---|
-| 言語 | Kotlin 2.1.0 (`wasmJs` ターゲット) |
-| UI | Compose Multiplatform 1.7.0 (Compose for Web / Canvas + Skia 描画) |
-| Markdown 描画 | [multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer) 0.27.0（IntelliJ Markdown パーサーによる AST 解析） |
+| 言語 | Kotlin 2.5.0 (`wasmJs` ターゲット) |
+| UI | Compose Multiplatform 1.13.0 (Compose for Web / Canvas + Skia 描画) |
+| Markdown 描画 | [multiplatform-markdown-renderer](https://github.com/mikepenz/multiplatform-markdown-renderer) 0.47.0（IntelliJ Markdown パーサーによる AST 解析） |
 | シンタックスハイライト | `multiplatform-markdown-renderer-code` + `dev.snipme.highlights`（Darcula テーマ） |
 | 画像読み込み | Coil3 + Ktor |
 | フォント | Noto Sans JP（`.woff` を Compose Resources にバンドル） |

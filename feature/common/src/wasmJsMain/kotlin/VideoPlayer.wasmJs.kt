@@ -11,7 +11,10 @@ import kotlinx.browser.document
 import org.w3c.dom.HTMLVideoElement
 import androidx.compose.ui.platform.LocalDensity
 import org.w3c.dom.Element
+import kotlin.js.ExperimentalWasmJsInterop
+import kotlin.js.js
 
+@OptIn(ExperimentalWasmJsInterop::class)
 private fun setPointerEventsNone(element: Element) {
     js("element.style.pointerEvents = 'none'")
 }

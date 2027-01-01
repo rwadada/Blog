@@ -46,7 +46,9 @@ fun MarkdownContent(
                 codeBackground = codeBlockBackgroundColor(),
                 inlineCodeBackground = codeBlockBackgroundColor(),
                 dividerColor = cardBorderColor(),
-                tableBackground = codeBlockBackgroundColor()
+                tableBackground = codeBlockBackgroundColor(),
+                highlightText = accentTextColor(),
+                highlightBackground = selectedTextColor().copy(alpha = 0.2f)
             )
             // `MaterialTheme.typography` properties like h1, h2 inside `remember`
             // should key off of MaterialTheme.typography or not be strictly remembered if theme changes fast,
